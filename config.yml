@@ -1,0 +1,39 @@
+mqtt:
+  enabled: false
+
+# Optional: Configure hardware acceleration
+# detectors:
+#   tensorrt:
+#     type: tensorrt
+#     device: 0
+
+cameras:
+  test_cam:
+    ffmpeg:
+      inputs:
+        - path: http://10.1.1.202:8080/stream
+          roles:
+            - detect
+            - record
+          input_args: preset-http-mjpeg-generic
+    detect:
+      enabled: true
+    record:
+      enabled: true
+      retain:
+        days: 1
+        mode: motion
+detect:
+  enabled: true
+version: 0.16-0
+semantic_search:
+  enabled: true
+  model_size: large
+face_recognition:
+  enabled: true
+  model_size: large
+lpr:
+  enabled: true
+classification:
+  bird:
+    enabled: true
