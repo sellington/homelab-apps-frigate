@@ -21,7 +21,7 @@ job "frigate" {
       driver = "docker"
 
       config {
-        image = "ghcr.io/blakeblackshear/frigate:stable"
+        image = "ghcr.io/blakeblackshear/frigate@sha256:53f8f1ad79f9dde40223e57437bd8f917e01b1508faa80e64e9cdf9a379f8d36"
         ports = ["http", "rtsp", "webrtc"]
         runtime = "nvidia"
         privileged = true
